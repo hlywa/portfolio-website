@@ -118,6 +118,7 @@ function startGallery() {
  const entries=mergeWorks([...LEGACY,...(window.publishedWriting||[])],Array.isArray(window.creativeArchive)?window.creativeArchive:[],Array.isArray(window.creativeArchiveManaged)?window.creativeArchiveManaged:[]);
  const $=id=>document.getElementById(id);
  const category=$("category"),gallery=$("gallery"),lenses=$("lenses");
+ let selectedCategory="all";
  const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node};
  const safeURL=(url)=>{if(typeof url!=="string")return "";if(/^\.\/(works|essays)\/[a-z0-9-]+\.html$/.test(url))return url;if(/^#[-\w]+$/.test(url)||/^\.\/images\/[\w./-]+$/.test(url)&&!url.includes(".."))return url;try{const parsed=new URL(url);return parsed.protocol==="https:"?parsed.href:""}catch{return ""}};
  const link=(title,url)=>{const href=safeURL(url);if(!href)return el("span",title);const node=el("a",title);node.href=href;return node};
@@ -134,7 +135,7 @@ function startGallery() {
   if(focus)$(focus)?.focus();
  }
  function render(){
-  const visible=selectWorks(entries,order,active,category.value,prioritize);
+  const visible=selectWorks(entries,order,active,selectedCategory,prioritize);
   gallery.replaceChildren();
   for(const entry of visible){
    const card=el("article",undefined,"work-card");
@@ -149,9 +150,21 @@ function startGallery() {
  }
  const preferred=["Games","Experiments","Gatherings","Curation","Talks","Writing","Press","Recognition","Projects"];
  const available=new Set(entries.map(publicCategory));
- for(const type of preferred.filter(x=>available.has(x))){const opt=el("option",type);opt.value=type;category.append(opt)}
- category.addEventListener("change",render);
- $("reset").addEventListener("click",()=>{order=[...initial];active=[...initial];prioritize=false;category.value="all";redrawLenses();render()});
+ const categoryButtons=new Map();
+ function updateCategory(type){
+  selectedCategory=type;
+  for(const [value,button] of categoryButtons)button.setAttribute("aria-pressed",String(value===type));
+  render();
+ }
+ for(const type of ["all",...preferred.filter(x=>available.has(x))]){
+  const button=el("button",type==="all"?"Everything":type);
+  button.type="button";
+  button.setAttribute("aria-pressed",String(type===selectedCategory));
+  button.addEventListener("click",()=>updateCategory(type));
+  categoryButtons.set(type,button);
+  category.append(button);
+ }
+ $("reset").addEventListener("click",()=>{order=[...initial];active=[...initial];prioritize=false;redrawLenses();updateCategory("all")});
  // Now is authored directly in index.html: preserve prose and inline links.
  const upcoming=$("upcoming-list");
  const date=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
