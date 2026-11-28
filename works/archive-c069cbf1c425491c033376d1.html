@@ -25,13 +25,34 @@
 <p><em>The house is a refuge, or a prison, or the echo of a voice.</em></p>
 <p>I&#39;m interested in building a creative system in which a writer can save, modify, combine and share constructions like these.</p>
 <h2>A little culture of writers</h2>
-<p>I also want to understand how these techniques might evolve within a community.</p>
-<p>I&#39;ve been experimenting with an agent-based model in NetLogo. Twelve simulated writers construct poems, invent techniques, learn from one another and forget.</p>
-<p>I&#39;m particularly interested in whether an invention that doesn&#39;t seem terribly useful today might become an important ingredient in somebody else&#39;s invention tomorrow. How do we preserve things whose value we don&#39;t yet understand?</p>
-<p>One surprising observation from an earlier, symbolic version of the model was that preserving more diverse techniques didn&#39;t necessarily lead to more discoveries.</p>
-<p>I&#39;m now experimenting with the difference between sharing finished writing and sharing the techniques used to produce it.</p>
+<p>I built a small social simulation in NetLogo. Twelve writers start with five ways of changing a sentence: echo, correction, contrast, omission and qualification. Each has two settings. Writers can use a technique, combine or modify techniques, encounter someone else&#39;s work and forget things they&#39;ve learned.</p>
+<p>Consider what happens when we change the order of two operations:</p>
+<p><strong>Correction, then qualification:</strong> The sea is a mirror, or perhaps a road.</p>
+<p><strong>Qualification, then correction:</strong> The sea is perhaps a mirror, or a road.</p>
+<p>The distinction survives a change of subject. That&#39;s what I want writers to inherit: a way of constructing a sentence, not just the sentence itself.</p>
+<p>In one condition, writers encounter finished expressions and can copy them or try to figure out how they were made. In another, they can also learn the construction directly.</p>
+<h2>Who gets heard?</h2>
+<p>A novelist might spend years developing a distinctive technique. Someone else might make a joke on TikTok that changes how millions of people speak.</p>
+<p>I&#39;m reading Bryan Garner&#39;s <em>Modern English Usage</em> alongside Harold Bloom&#39;s <em>The Anxiety of Influence</em>. Garner distinguishes how widely a form spreads from whether it is accepted. Bloom is interested in how writers transform the work of their predecessors.</p>
+<blockquote>Every poet is a being caught up in a dialectical relationship (transference, repetition, error, communication) with another poet or poets.</blockquote>
+<p>Harold Bloom, <em>The Anxiety of Influence</em> (1997), p. 91.</p>
+<p>I&#39;ve introduced two mechanisms for cultural influence:</p>
+<ul>
+<li><strong>Prestige:</strong> Three writers begin with a lasting advantage in visibility, like Shakespeare or an established contemporary author.</li>
+<li><strong>Virality:</strong> Any piece of writing can catch on. Each copy acts as a reshare, increasing its chances of being encountered again. That boost decays over time.</li>
+</ul>
+<p>Everyone can invent. The public isn&#39;t just an audience. Prestige is assigned for now, and copying is a simplified proxy for resharing. Acceptance and deliberate revision of another writer&#39;s work are still to be modeled.</p>
+<h2>What happens when sharing stops?</h2>
+<p>After 60 rounds, I close the shared archive and let the writers continue independently for 30 more.</p>
+<p>In an earlier visibility experiment (60 simulations, 30 matched seeds), three designated writers received 23.9% of encounters with equal sampling weights and 56.4% when their work was given four times the weight. Their share of source-attributed knowledge acquisitions rose from 26.0% to 55.3%.</p>
+<p>But subsequent discoveries averaged 51.0 and 47.9 respectively. The difference is inconclusive. Changing whose knowledge circulates doesn&#39;t necessarily tell us how much a culture will subsequently invent.</p>
+<p>An earlier symbolic model also suggested that preserving more diverse techniques didn&#39;t guarantee more discoveries. I&#39;m particularly interested in whether an invention that doesn&#39;t seem terribly useful today might become an important ingredient in somebody else&#39;s invention tomorrow. How do we preserve things whose value we don&#39;t yet understand?</p>
+<p>These experiments count distinct computational behaviors on test inputs, not good poetry. The newer virality mechanism has not yet been evaluated in the visibility comparison.</p>
+<h2>The poem and the palette</h2>
+<p>The poem shows a selection of what the writers have produced. The palette shows what techniques they still know, how widely each is known and what happens when a technique is applied to new words. Color and placement distinguish operations; spatial composition isn&#39;t yet something the writers themselves can invent.</p>
 <h2>What&#39;s next?</h2>
 <p>I&#39;m working toward a playable writing instrument, <em>Old Words New</em>, and a computational engine, <em>Inheritance</em>.</p>
 <p>I&#39;d like to create a medium in which people can experiment with the materials of literary style, invent new forms and make those inventions available to other writers.</p>
-<p>I&#39;m interested in how much more inventive we might become collectively if we designed creative systems around that possibility.</p>
+<p>Next, I want to see whether encounters with other writers can prompt inventions rather than just copying or learning. Can a popular form become the starting point for many different inventions? Can an obscure technique become valuable much later?</p>
+<p>The longer-term aim is an open engine that lets writers carry their constructions between tools, modify them and share them with others. The simulation is one way to investigate how such a system might work; the playable instrument will need to be tested with real writers.</p>
 </div></article><footer><a href="../#work">← work</a></footer></main></body></html>
